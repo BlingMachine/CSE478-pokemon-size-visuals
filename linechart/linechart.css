@@ -1,0 +1,218 @@
+/* Same look as scatterplot.html. Classes start with "line-" so they don't clash with other charts. */
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.line-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.line-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.line-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.line-subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.line-measure {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.line-measure select {
+  margin-left: 6px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+/* ---------- Type toggles ---------- */
+.line-types {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 14px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.line-types-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.line-types-note {
+  margin-left: 8px;
+  color: #b45309;
+}
+
+.line-btn {
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.line-btn:hover {
+  background: #f1f5f9;
+}
+
+.line-type-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.line-type-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.15s, border-color 0.15s;
+}
+
+.line-type-btn:hover {
+  opacity: 1;
+}
+
+.line-type-btn.active {
+  opacity: 1;
+  font-weight: 700;
+  border-width: 2px;
+  padding: 5px 9px;
+}
+
+.line-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ---------- Chart ---------- */
+#line-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.line-grid line {
+  stroke: #e2e8f0;
+  stroke-dasharray: 2, 2;
+}
+
+.line-grid path {
+  stroke-width: 0;
+}
+
+.line-axis text,
+.line-grid text {
+  font-size: 12px;
+  fill: #475569;
+}
+
+.line-axis path,
+.line-axis line {
+  stroke: #94a3b8;
+}
+
+.line-axis-label {
+  font-size: 12px;
+  font-weight: 600;
+  fill: #334155;
+}
+
+.line-end-label {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--text);
+}
+
+.line-takeaway {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 12px 0 8px;
+}
+
+.line-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---------- Tooltip ---------- */
+.line-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  opacity: 0;
+  max-width: 260px;
+}
+
+.line-tooltip .muted {
+  color: var(--muted);
+}

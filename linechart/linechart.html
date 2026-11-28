@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokémon Size by Generation</title>
+  <link rel="stylesheet" href="linechart.css">
+</head>
+<body>
+  <div class="line-container">
+    <div class="line-header">
+      <div>
+        <h1>Are Pokémon getting bigger?</h1>
+        <p class="line-subtitle">Median size of the Pokémon introduced in each generation. Click a type to add its line.</p>
+      </div>
+      <label class="line-measure">Show
+        <select id="line-measure">
+          <option value="height">Height (m)</option>
+          <option value="weight">Weight (kg)</option>
+          <option value="density">Density (kg/m³)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="line-types">
+      <div class="line-types-header">
+        <span>Types <span id="line-types-note" class="line-types-note"></span></span>
+        <button id="line-clear" class="line-btn">Clear types</button>
+      </div>
+      <div id="line-type-buttons" class="line-type-grid"></div>
+    </div>
+
+    <div id="line-chart"></div>
+
+    <p class="line-takeaway">
+      <strong>Overall, no.</strong> The median Pokémon has stayed about 1 m tall (0.8 to 1.1 m) in every generation.
+      Some types have changed, though: the median <strong>Bug</strong> type went from 1.0 m in Gen 1 to 0.3 m in Gen 9.
+    </p>
+
+    <p class="line-note">
+      Medians, not averages, so a few giants don't pull the line up. Hollow points are medians of fewer than 3 Pokémon.
+      Gaps mean that type has no Pokémon in that generation. Density is weight ÷ height³. The y-axis uses a log scale.<br>
+      * Generation 9 is partial: the dataset stops at Pokédex #998, so it has 93 of Gen 9's 120 Pokémon.
+    </p>
+  </div>
+
+  <div id="line-tooltip" class="line-tooltip"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="linechart.js"></script>
+</body>
+</html>
