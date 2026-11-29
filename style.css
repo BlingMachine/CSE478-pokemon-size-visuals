@@ -1,75 +1,158 @@
+/* Same colors and font as the chart pages, so the whole story looks like one piece */
+:root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     margin: 0;
-    background-color: #f8f9fa;
-    color: #222;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
 }
 
-header {
+a {
+    color: var(--accent);
+}
+
+/* ---------- Title ---------- */
+.hero {
     text-align: center;
-    padding: 80px 20px;
-    background-color: white;
+    padding: 110px 20px 90px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
 }
 
-header h1 {
-    font-size: 42px;
+.hero h1 {
+    margin: 0;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1.1;
 }
 
-section {
-    padding: 60px 20px;
+.hero-sub {
+    max-width: 680px;
+    margin: 20px auto 0;
+    font-size: 1.15rem;
+    color: #334155;
+}
+
+.byline {
+    margin: 22px 0 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
+.scroll-hint {
+    margin: 40px 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+/* ---------- Chapters ---------- */
+.chapter {
+    padding: 70px 20px;
     text-align: center;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--border);
 }
 
-section h2 {
-    font-size: 28px;
+.chapter-label {
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--muted);
 }
 
-section p {
-    margin-bottom: 30px;
+.chapter h2 {
+    margin: 0;
+    font-size: 1.9rem;
+    line-height: 1.2;
 }
 
-/* scatterplot storytelling layout */
-.story-layout {
+.chapter-intro {
+    max-width: 720px;
+    margin: 14px auto 30px;
+    font-size: 1.05rem;
+    color: #334155;
+}
+
+/* ---------- Chapter 1 scroll story ---------- */
+.scrolly {
     display: flex;
-    gap: 25px;
-    max-width: 1500px;
+    gap: 32px;
+    max-width: 1400px;
     margin: 0 auto;
     align-items: flex-start;
 }
 
-.scatterplot-frame {
-    width: 65%;
-    height: 700px;
-    border: none;
-    background: white;
+.scrolly-steps {
+    flex: 0 0 32%;
+    padding: 10vh 0 30vh;
 }
 
-.story-text {
-    width: 35%;
-    height: 700px;
-    overflow-y: auto;
-    box-sizing: border-box;
-    padding: 25px;
-    background: white;
+.step {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+}
+
+.step:first-child {
+    min-height: 50vh;
+}
+
+.step-card {
+    width: 100%;
     text-align: left;
-    border: 1px solid #ddd;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    opacity: 0.4;
+    transition: opacity 0.3s, border-color 0.3s;
 }
 
-.story-text h3 {
-    margin-top: 35px;
+.step.active .step-card {
+    opacity: 1;
+    border-color: #94a3b8;
 }
 
-.story-text h3:first-child {
-    margin-top: 0;
+.step-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
 }
 
-.story-text p {
-    line-height: 1.7;
-    margin-bottom: 50px;
+.step-card p {
+    margin: 0;
+    line-height: 1.65;
+    color: #334155;
 }
 
-/* remaining visualizations */
+.scrolly-graphic {
+    flex: 1;
+    min-width: 0;
+    position: sticky;
+    top: max(12px, calc(50vh - 330px));
+}
+
+.scatterplot-frame {
+    display: block;
+    width: 100%;
+    height: min(660px, 92vh);
+    border: none;
+    background: transparent;
+}
+
+/* ---------- Other charts ---------- */
 .auto-frame {
     display: block;
     width: 100%;
@@ -77,17 +160,78 @@ section p {
     min-height: 300px;
     margin: 0 auto;
     border: none;
-    background: white;
+    background: transparent;
 }
 
-/* smaller screens */
+/* ---------- Conclusion and credits ---------- */
+.conclusion {
+    background: var(--card);
+}
+
+.findings {
+    max-width: 720px;
+    margin: 24px auto 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.findings li {
+    margin-bottom: 14px;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    line-height: 1.6;
+}
+
+.credits {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 50px 20px 70px;
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.credits h3 {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    color: var(--text);
+}
+
+.credits p {
+    margin: 0 0 8px;
+}
+
+.credits code {
+    font-size: 0.85em;
+}
+
+/* ---------- Smaller screens ---------- */
 @media (max-width: 900px) {
-    .story-layout {
+    .scrolly {
         flex-direction: column;
     }
 
-    .scatterplot-frame,
-    .story-text {
+    .scrolly-graphic {
+        order: -1;
         width: 100%;
+        top: 0;
+        z-index: 1;
+    }
+
+    .scatterplot-frame {
+        height: 55vh;
+    }
+
+    .scrolly-steps {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        padding: 0 0 20vh;
+    }
+
+    .step-card {
+        opacity: 0.95;
     }
 }
