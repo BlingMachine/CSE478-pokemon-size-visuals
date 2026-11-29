@@ -1,18 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>The True Size of a Pokémon</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The True Size of a Pokémon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
         <h1>The True Size of a Pokémon</h1>
         <p>Exploring Pokémon height, weight, and real-world comparisons.</p>
+    </header>
 
-        <div id="visualization"></div>
+    <!-- scatterplot and storytelling -->
+    <section>
+        <h2>How Big Are Pokémon, Really?</h2>
+        <p>Explore the relationship between Pokémon height and weight.</p>
 
-        <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-        <script src="main.js"></script>
-    </body>
+        <div class="story-layout">
+
+            <iframe
+                class="scatterplot-frame"
+                src="scatterplot/scatterplot.html">
+            </iframe>
+
+            <div class="story-text">
+                <h3>Discovering Pokémon Sizes</h3>
+
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                Sed do eiusmod tempor incididunt ut labore et dolore magna
+                aliqua.</p>
+
+                <h3>Surprising Pokémon</h3>
+
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                laboris nisi ut aliquip ex ea commodo consequat.</p>
+
+                <h3>Unexpected Outliers</h3>
+
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                Duis aute irure dolor in reprehenderit in voluptate velit
+                esse cillum dolore eu fugiat nulla pariatur.</p>
+
+                <h3>Explore the Data</h3>
+
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                Excepteur sint occaecat cupidatat non proident, sunt in
+                culpa qui officia deserunt mollit anim id est laborum.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- bar chart -->
+    <section>
+        <h2>Which Pokémon Types Are the Largest?</h2>
+        <p>Compare the physical sizes of different Pokémon types.</p>
+
+        <iframe class="auto-frame"
+                src="barchart/barchart.html"></iframe>
+    </section>
+
+    <!-- line chart -->
+    <section>
+        <h2>Are Pokémon Getting Bigger?</h2>
+        <p>Explore how Pokémon sizes have changed across generations.</p>
+
+        <iframe class="auto-frame"
+                src="linechart/linechart.html"></iframe>
+    </section>
+
+    <!-- comparison -->
+    <section>
+        <h2>Pokémon vs. The Real World</h2>
+        <p>See how your favorite Pokémon compare to real animals and objects.</p>
+
+        <iframe class="auto-frame"
+                src="comparison/comparison.html"></iframe>
+    </section>
+
+    <script src="main.js"></script>
+</body>
 </html>

@@ -1,9 +1,93 @@
 body {
     font-family: Arial, sans-serif;
-    margin: 40px;
-    text-align: center;
+    margin: 0;
+    background-color: #f8f9fa;
+    color: #222;
 }
 
-#visualization {
-    margin: 30px auto;
+header {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: white;
+}
+
+header h1 {
+    font-size: 42px;
+}
+
+section {
+    padding: 60px 20px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+section h2 {
+    font-size: 28px;
+}
+
+section p {
+    margin-bottom: 30px;
+}
+
+/* scatterplot storytelling layout */
+.story-layout {
+    display: flex;
+    gap: 25px;
+    max-width: 1500px;
+    margin: 0 auto;
+    align-items: flex-start;
+}
+
+.scatterplot-frame {
+    width: 65%;
+    height: 700px;
+    border: none;
+    background: white;
+}
+
+.story-text {
+    width: 35%;
+    height: 700px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 25px;
+    background: white;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+.story-text h3 {
+    margin-top: 35px;
+}
+
+.story-text h3:first-child {
+    margin-top: 0;
+}
+
+.story-text p {
+    line-height: 1.7;
+    margin-bottom: 50px;
+}
+
+/* remaining visualizations */
+.auto-frame {
+    display: block;
+    width: 100%;
+    max-width: 1500px;
+    min-height: 300px;
+    margin: 0 auto;
+    border: none;
+    background: white;
+}
+
+/* smaller screens */
+@media (max-width: 900px) {
+    .story-layout {
+        flex-direction: column;
+    }
+
+    .scatterplot-frame,
+    .story-text {
+        width: 100%;
+    }
 }
