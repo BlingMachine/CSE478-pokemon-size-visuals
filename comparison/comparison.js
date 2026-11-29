@@ -4,6 +4,54 @@ const comparison = d3.select("#comparison");
 const pokemonSelect = d3.select("#pokemonSelect");
 const pokemonSearch = d3.select("#pokemonSearch");
 
+
+
+const objectSelect = d3.select("#objectSelect");
+
+let selectedPokemon = null;
+let selectedObject = null;
+
+function updateComparison() {
+    if (selectedPokemon && selectedObject) {
+        displayComparison(selectedPokemon, selectedObject);
+    }
+}
+
+// load real-world objects
+d3.csv("real_world.csv").then(data => {
+
+    const objects = data.map(d => ({
+        id: +d.id,
+        name: d.name ?? d.Name,
+        height: +(d.height ?? d.Height),
+        image: d.image ?? d.Image
+    }));
+
+    // populate object dropdown
+    objectSelect.selectAll("option")
+        .data(objects)
+        .join("option")
+        .attr("value", d => d.id)
+        .text(d => d.name);
+
+    // default to first object (Human)
+    selectedObject = objects[0];
+    updateComparison();
+
+    // update when object changes
+    objectSelect.on("change", function() {
+        selectedObject = objects.find(d => d.id === +this.value);
+        updateComparison();
+    });
+
+}).catch(error => {
+    console.error("Error loading real-world data:", error);
+});
+
+
+
+
+
 // load pokemon dataset
 d3.csv("../scatterplot/metadata_pokemon.csv").then(data => {
 
@@ -42,41 +90,119 @@ d3.csv("../scatterplot/metadata_pokemon.csv").then(data => {
     });
 
 
-        // update comparison when selection changes
-        pokemonSelect.on("change", function() {
-            const selected = pokemon.find(d => d.id === +this.value);
-            if (selected) {
-                displayComparison(selected);
-            }
-        });
-
-        // display pikachu by default
-        const pikachu = pokemon.find(d => d.id === 25);
-        const initialPokemon = pikachu || pokemon[0];
-
-        if (initialPokemon) {
-            pokemonSelect.property("value", initialPokemon.id);
-            displayComparison(initialPokemon);
+    // update comparison when selection changes
+    pokemonSelect.on("change", function() {
+        const selected = pokemon.find(d => d.id === +this.value);
+        if (selected) {
+            selectedPokemon = selected;
+            updateComparison();            
         }
+    });
+
+    // display pikachu by default
+    const pikachu = pokemon.find(d => d.id === 25);
+    const initialPokemon = pikachu || pokemon[0];
+
+    if (initialPokemon) {
+        pokemonSelect.property("value", initialPokemon.id);
+        selectedPokemon = initialPokemon;
+        updateComparison();
+    }
 
 }).catch(error => {
-console.error("Error loading Pokemon dataset:", error);
+    console.error("Error loading Pokemon dataset:", error);
 });
 
 
-function displayComparison(pokemon) {
 
-    const humanHeight = 1.75;
+
+
+
+async function loadTrimmedImage(src, container, height) {
+
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+
+    // draw original image onto a canvas
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+
+    // read pixel transparency
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = pixels.data;
+
+    let minX = canvas.width;
+    let minY = canvas.height;
+    let maxX = -1;
+    let maxY = -1;
+
+    // find the boundaries of visible pixels
+    for (let y = 0; y <canvas.height; y++) {
+        for (let x = 0; x <canvas.width; x++) {
+
+            const alpha = data[(y * canvas.width + x) * 4 + 3];
+
+            if (alpha > 10) {
+                minX = Math.min(minX, x);
+                maxX = Math.max(maxX, x);
+                minY = Math.min(minY, y);
+                maxY = Math.max(maxY, y);
+            }
+        }
+    }
+
+    // skip images with no visible pixels
+    if (maxX < minX || maxY < minY) return;
+
+    const cropWidth = maxX - minX + 1;
+    const cropHeight = maxY - minY + 1;
+
+    // create cropped canvas
+    const cropped = document.createElement("canvas");
+    cropped.width = cropWidth;
+    cropped.height = cropHeight;
+
+    cropped.getContext("2d").drawImage(
+        canvas,
+        minX, minY, cropWidth, cropHeight,
+        0, 0, cropWidth, cropHeight
+    );
+
+    // set the visible image to the correct height
+    cropped.style.height = height + "px";
+    cropped.style.width = "auto";
+    cropped.style.maxWidth = "100%";
+
+    // avoid showing an old image after selection changes
+    if (container.node().isConnected) {
+        container.node().appendChild(cropped);
+    }
+}
+
+
+
+
+function displayComparison(pokemon, object) {
+
     const maxHeight = 450;
 
-    // adjust scale based on the tallest object
-    const scale = Math.min(200, maxHeight / Math.max(pokemon.height, humanHeight));
+    // find the taller object and add 10% headroom
+    const tallest = Math.max(pokemon.height, object.height);
+    const axisMax = tallest * 1.1;
+
+    // scale both images and the axis together
+    const scale = maxHeight / axisMax;
 
     comparison.selectAll("*").remove();
 
+
     // create dynamic y axis
     const axisHeight = maxHeight;
-    const axisMax = (axisHeight / scale) * 1.15;
 
     const yScale = d3.scaleLinear()
         .domain([0, axisMax])
@@ -84,12 +210,28 @@ function displayComparison(pokemon) {
 
     const axisSvg = comparison.append("svg")
         .attr("id", "height-axis")
-        .attr("width", 65)
+        .attr("width", 90)
         .attr("height", axisHeight);
 
+    // axis ticks
     axisSvg.append("g")
-        .attr("transform", "translate(60,0)")
+        .attr("transform", "translate(82,0)")
         .call(d3.axisLeft(yScale).ticks(8));
+
+    // axis label
+    axisSvg.append("text")
+        .attr("transform", "rotate(-90)")
+        .attr("x", -axisHeight / 2)
+        .attr("y", 14)
+        .attr("text-anchor", "middle")
+        .attr("font-size", "14px")
+        .text("Height (m)");
+
+    // move bottom tick label slightly upward
+    axisSvg.selectAll(".tick text")
+        .filter(d => d === 0)
+        .attr("dy", "-0.2em");
+
 
     // pokemon image
     const pokemonDiv = comparison.append("div")
@@ -98,58 +240,44 @@ function displayComparison(pokemon) {
     const pokemonFigure = pokemonDiv.append("div")
         .attr("class", "figure");
 
+
     const imageUrl = `images/${pokemon.id}.png`;
 
-    pokemonFigure.append("img")
-        .attr("src", imageUrl)
-        .attr("alt", pokemon.name)
-        .style("height", (pokemon.height * scale) + "px")
-        .on("error", function() {
-            d3.select(this).style("display", "none");
-        });
+    loadTrimmedImage(
+        imageUrl,
+        pokemonFigure,
+        pokemon.height * scale
+    ).catch(error => {
+        console.error("Could not load Pokémon image:", error);
+    });
+
 
     pokemonDiv.append("p")
         .text(`${pokemon.name}: ${pokemon.height} m`);
 
-    // human comparison
-    const humanDiv = comparison.append("div")
+
+
+
+    // real-world object comparison
+    const objectDiv = comparison.append("div")
         .attr("class", "item");
 
-    const humanFigure = humanDiv.append("div")
+    const objectFigure = objectDiv.append("div")
         .attr("class", "figure");
 
-    const humanSvg = humanFigure.append("svg")
-        .attr("width", 120)
-        .attr("height", humanHeight * scale)
-        .attr("viewBox", "0 0 120 350");
 
-    humanSvg.append("circle")
-        .attr("cx", 60)
-        .attr("cy", 30)
-        .attr("r", 25)
-        .attr("fill", "gray");
+    const imageUrlObject = `real_world_images/${object.image}`;
 
-    humanSvg.append("rect")
-        .attr("x", 42)
-        .attr("y", 60)
-        .attr("width", 36)
-        .attr("height", 150)
-        .attr("fill", "gray");
+    loadTrimmedImage(
+        imageUrlObject,
+        objectFigure,
+        object.height * scale
+    ).catch(error => {
+        console.error("Could not load real-world image:", error);
+    });
 
-    humanSvg.append("rect")
-        .attr("x", 42)
-        .attr("y", 210)
-        .attr("width", 15)
-        .attr("height", 140)
-        .attr("fill", "gray");
 
-    humanSvg.append("rect")
-        .attr("x", 63)
-        .attr("y", 210)
-        .attr("width", 15)
-        .attr("height", 140)
-        .attr("fill", "gray");
+    objectDiv.append("p")
+        .text(`${object.name}: ${object.height} m`);
 
-    humanDiv.append("p")
-        .text(`Human: ${humanHeight} m`);
 }
