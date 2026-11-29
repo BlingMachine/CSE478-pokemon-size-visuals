@@ -3,12 +3,12 @@ const width = 1040 - margin.left - margin.right;
 const height = 520 - margin.top - margin.bottom;
 
 const statMeta = {
-  hp: { label: "HP", unit: "" },
-  attack: { label: "Attack", unit: "" },
-  defense: { label: "Defense", unit: "" },
-  special_attack: { label: "Special Attack", unit: "" },
-  special_defense: { label: "Special Defense", unit: "" },
-  speed: { label: "Speed", unit: "" },
+  // hp: { label: "HP", unit: "" },
+  // attack: { label: "Attack", unit: "" },
+  // defense: { label: "Defense", unit: "" },
+  // special_attack: { label: "Special Attack", unit: "" },
+  // special_defense: { label: "Special Defense", unit: "" },
+  // speed: { label: "Speed", unit: "" },
   height_m: { label: "Height (m)", unit: "m" },
   weight_kg: { label: "Weight (kg)", unit: "kg" }
 };
@@ -98,14 +98,15 @@ d3.csv("metadata_pokemon.csv", (d) => {
   const rawHeightDm = +d.height;
   const rawWeightHg = +d.weight;
 
+  // Stats other than height/weight may be unnecessary
   return {
     type_1: type1,
-    hp: +d.hp,
-    attack: +d.attack,
-    defense: +d.defense,
-    special_attack: +d.special_attack,
-    special_defense: +d.special_defense,
-    speed: +d.speed,
+    // hp: +d.hp,
+    // attack: +d.attack,
+    // defense: +d.defense,
+    // special_attack: +d.special_attack,
+    // special_defense: +d.special_defense,
+    // speed: +d.speed,
     height_m: Number.isFinite(rawHeightDm) ? rawHeightDm / 10 : NaN,
     weight_kg: Number.isFinite(rawWeightHg) ? rawWeightHg / 10 : NaN
   };
