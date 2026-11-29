@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokémon Size by Type and Generation</title>
+  <link rel="stylesheet" href="heatmap.css">
+</head>
+<body>
+  <div class="heat-container">
+    <div class="heat-header">
+      <div>
+        <h1>Does type or generation decide a Pokémon's size?</h1>
+        <p class="heat-subtitle">Each cell is the median size of one primary type in one generation. Darker means bigger.</p>
+      </div>
+      <label class="heat-measure">Show
+        <select id="heat-measure">
+          <option value="weight">Weight (kg)</option>
+          <option value="height">Height (m)</option>
+          <option value="density">Density (kg/m³)</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="heat-chart"></div>
+
+    <p id="heat-takeaway" class="heat-takeaway"></p>
+
+    <p class="heat-note">
+      Medians, not averages, so one giant can't skew a cell. Rows are sorted from biggest to smallest type.
+      Striped cells have fewer than 3 Pokémon, so read them with care. Dashed cells mean no Pokémon of that type
+      was introduced in that generation. The color scale is logarithmic. Density is weight ÷ height³.<br>
+      * Generation 9 is partial: the dataset stops at Pokédex #998.
+    </p>
+
+    <details class="heat-table-wrap">
+      <summary>Show the numbers as a table</summary>
+      <div id="heat-table"></div>
+    </details>
+  </div>
+
+  <div id="heat-tooltip" class="heat-tooltip" role="tooltip"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="heatmap.js"></script>
+</body>
+</html>
