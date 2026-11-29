@@ -1,11 +1,11 @@
-/* Same look as the scatterplot and line chart. Classes start with "heat-" so they don't clash with other charts. */
+/* Warm palette to match the story page (theme.css). Classes start with "heat-" so they don't clash with other charts. */
 :root {
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --accent: #2563eb;
+  --bg: #f4ede2;
+  --card: #fffbf5;
+  --text: #16130f;
+  --muted: #74685b;
+  --border: #e7dccb;
+  --accent: #b84c16;
 }
 
 * {
@@ -27,7 +27,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 24px;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 4px 16px rgba(22, 19, 15, 0.05);
 }
 
 .heat-header {
@@ -80,7 +80,7 @@ body {
 .heat-col-label,
 .heat-row-label {
   font-size: 12px;
-  fill: #334155;
+  fill: #3a332c;
 }
 
 .heat-col-label {
@@ -95,13 +95,13 @@ body {
 
 .heat-legend-text {
   font-size: 11px;
-  fill: #475569;
+  fill: #5e554b;
 }
 
 .heat-legend-title {
   font-size: 12px;
   font-weight: 600;
-  fill: #334155;
+  fill: #3a332c;
 }
 
 .heat-takeaway {
@@ -164,7 +164,7 @@ body {
   font-size: 0.84rem;
   line-height: 1.5;
   color: var(--text);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 4px 12px rgba(22, 19, 15, 0.12);
   opacity: 0;
   max-width: 280px;
 }

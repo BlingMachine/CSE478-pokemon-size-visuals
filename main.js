@@ -88,3 +88,56 @@ const stepObserver = new IntersectionObserver(entries => {
 }, { rootMargin: "-50% 0px -50% 0px" });
 
 steps.forEach(step => stepObserver.observe(step));
+
+
+// ---------- 3. Shared theme for every chart ----------
+// Each chart is its own page inside an iframe. Instead of editing every chart's CSS,
+// we add theme.css to each one here, so the charts match the page (fonts and colors).
+// Opened on their own, the chart pages keep their original look.
+
+const themeURL = new URL("theme.css", document.baseURI).href;
+
+function addTheme(frame) {
+    const doc = frame.contentDocument;
+    if (!doc || !doc.head || doc.getElementById("story-theme")) return;
+    const link = doc.createElement("link");
+    link.id = "story-theme";
+    link.rel = "stylesheet";
+    link.href = themeURL;
+    doc.head.appendChild(link);
+}
+
+document.querySelectorAll("iframe").forEach(frame => {
+    frame.addEventListener("load", () => addTheme(frame));
+    if (frame.contentDocument && frame.contentDocument.readyState === "complete") addTheme(frame);
+});
+
+
+// ---------- 4. Reading progress bar and chapter menu ----------
+
+const progressBar = document.querySelector(".progress-bar");
+const hero = document.querySelector(".hero");
+
+function onScroll() {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const share = scrollable > 0 ? window.scrollY / scrollable : 0;
+    if (progressBar) progressBar.style.transform = `scaleX(${share})`;
+    // the chapter menu slides in once the title section is mostly scrolled past
+    if (hero) document.body.classList.toggle("scrolled", window.scrollY > hero.offsetHeight - 80);
+}
+
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", onScroll);
+onScroll();
+
+// Highlight the menu link of the chapter in the middle of the screen
+const navLinks = document.querySelectorAll(".topnav-links a");
+const chapterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+    });
+}, { rootMargin: "-45% 0px -50% 0px" });
+
+document.querySelectorAll(".chapter[id]").forEach(section => chapterObserver.observe(section));

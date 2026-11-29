@@ -4,20 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The True Size of a Pokémon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Inter:wght@400..700&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="hero">
-        <h1>The True Size of a Pokémon</h1>
-        <p class="hero-sub">
-            If Pokémon were real, how big would they be? We looked at the listed height and weight of
-            998 Pokémon to find out how they compare to you, to each other, and to the real world.
-            Some of the numbers turn out to be impossible.
-        </p>
-        <p class="byline">By Nicholas Bissell, Maximus Cristian, Bryce Harger, and Swastik Sahoo, for CSE 478 at Arizona State University</p>
-        <p class="scroll-hint">Scroll to begin ↓</p>
+    <!-- Reading progress and chapter menu (main.js fills the bar and marks the current chapter) -->
+    <div class="progress" aria-hidden="true"><div class="progress-bar"></div></div>
+    <nav class="topnav" aria-label="Chapters">
+        <a class="topnav-title" href="#top">The True Size of a Pokémon</a>
+        <ol class="topnav-links">
+            <li><a href="#chapter-1"><span class="num">1</span> Size</a></li>
+            <li><a href="#chapter-2"><span class="num">2</span> Types</a></li>
+            <li><a href="#chapter-3"><span class="num">3</span> Generations</a></li>
+            <li><a href="#chapter-4"><span class="num">4</span> Type × Gen</a></li>
+            <li><a href="#chapter-5"><span class="num">5</span> Real world</a></li>
+            <li><a href="#findings">Findings</a></li>
+        </ol>
+    </nav>
+
+    <header class="hero" id="top">
+        <div class="hero-inner">
+            <p class="eyebrow">A data story in five chapters</p>
+            <h1>The True Size of a <em>Pokémon</em></h1>
+            <p class="hero-sub">
+                If Pokémon were real, how big would they be? We looked at the listed height and weight of
+                998 Pokémon to find out how they compare to you, to each other, and to the real world.
+                Some of the numbers turn out to be impossible.
+            </p>
+            <div class="hero-stats">
+                <div class="stat"><span class="stat-num">998</span><span class="stat-label">Pokémon measured</span></div>
+                <div class="stat"><span class="stat-num">81%</span><span class="stat-label">are shorter than you</span></div>
+                <div class="stat"><span class="stat-num">9</span><span class="stat-label">generations of games</span></div>
+            </div>
+            <p class="byline">By Nicholas Bissell, Maximus Cristian, Bryce Harger, and Swastik Sahoo, for CSE 478 at Arizona State University</p>
+        </div>
     </header>
+
+    <figure class="lineup">
+        <img src="images/lineup.png" width="2400" height="641"
+             alt="Pikachu (0.4 m), Lucario (1.2 m), a person (1.7 m), Charizard (1.7 m), Snorlax (2.1 m), Groudon (3.5 m), Gyarados (6.5 m) and Onix (8.8 m), drawn at true relative height on a meter scale">
+        <figcaption>Drawn to true scale from Pokédex heights. The dashed line is an adult at 1.7 m.</figcaption>
+        <a class="scroll-hint" href="#chapter-1">Scroll to begin <span aria-hidden="true">↓</span></a>
+    </figure>
 
     <!-- Chapter 1: scatterplot + scroll story -->
     <section class="chapter" id="chapter-1">
@@ -141,7 +172,7 @@
     </section>
 
     <!-- Conclusion -->
-    <section class="chapter conclusion">
+    <section class="chapter conclusion" id="findings">
         <h2>What We Found</h2>
         <ul class="findings">
             <li><strong>Pokémon are small.</strong> 81% are shorter than an adult human, and the median

@@ -32,8 +32,8 @@
   };
   let measure = "weight";
 
-  // One blue ramp, light (small) to dark (big)
-  const ramp = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
+  // One orange ramp, light (small) to dark (big). A single hue, so darker always means bigger.
+  const ramp = ["#f9dfc6", "#f5c497", "#efa468", "#e2803c", "#c85b1f", "#983e12", "#5a240a"];
   const color = d3.scaleSequentialLog(d3.interpolateRgbBasis(ramp)).clamp(true);
 
   // 0.65 -> "0.65", 1.55 -> "1.55", 31.2 -> "31.2", 950 -> "950", 12000 -> "12,000"
@@ -171,10 +171,10 @@
       groups.transition(t).attr("transform", d => `translate(${x(d.gen) + 1},${y(d.type) + 1})`);
 
       groups.select("rect.heat-cell")
-        .attr("stroke", d => (d.members.length ? "none" : "#cbd5e1"))
+        .attr("stroke", d => (d.members.length ? "none" : "#d9cab4"))
         .attr("stroke-dasharray", d => (d.members.length ? null : "3,3"))
         .transition(t)
-        .attr("fill", d => (d.members.length ? color(d.median) : "#f8fafc"));
+        .attr("fill", d => (d.members.length ? color(d.median) : "#fbf5ec"));
 
       groups.select("rect.heat-stripes")
         .attr("display", d => (d.members.length > 0 && d.members.length < SMALL_GROUP ? null : "none"));
@@ -183,14 +183,14 @@
         .on("mousemove", (event, d) => showTooltip(event, d))
         .on("mouseenter", function (event, d) {
           d3.select(this).select("rect.heat-cell")
-            .attr("stroke", "#0f172a").attr("stroke-width", 2).attr("stroke-dasharray", null);
+            .attr("stroke", "#16130f").attr("stroke-width", 2).attr("stroke-dasharray", null);
           rows.selectAll("text").classed("hovered", type => type === d.type);
           colLabels.classed("hovered", g => g === d.gen);
           showTooltip(event, d);
         })
         .on("mouseleave", function (event, d) {
           d3.select(this).select("rect.heat-cell")
-            .attr("stroke", d.members.length ? "none" : "#cbd5e1")
+            .attr("stroke", d.members.length ? "none" : "#d9cab4")
             .attr("stroke-width", 1)
             .attr("stroke-dasharray", d.members.length ? null : "3,3");
           rows.selectAll("text").classed("hovered", false);
@@ -255,7 +255,7 @@
 
       const empty = keys.append("g").attr("transform", "translate(180,0)");
       empty.append("rect").attr("width", 22).attr("height", 12).attr("rx", 3)
-        .attr("fill", "#f8fafc").attr("stroke", "#cbd5e1").attr("stroke-dasharray", "3,3");
+        .attr("fill", "#fbf5ec").attr("stroke", "#d9cab4").attr("stroke-dasharray", "3,3");
       empty.append("text").attr("class", "heat-legend-text").attr("x", 30).attr("y", 10).text("No Pokémon");
     }
 
