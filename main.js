@@ -3,17 +3,28 @@
 
 // ---------- 1. Resize chart frames to fit their content ----------
 
-document.querySelectorAll(".auto-frame").forEach(frame => {
+
+ // ---------- 1. Resize all chart frames ----------
+
+document.querySelectorAll("iframe").forEach(frame => {
 
     frame.addEventListener("load", () => {
-
         const doc = frame.contentDocument;
         if (!doc) return;
 
+        // prevent scrolling inside the iframe
+        doc.documentElement.style.overflow = "hidden";
+        doc.body.style.overflow = "hidden";
+        doc.body.style.minHeight = "0";
+
         function resizeFrame() {
-            const height = Math.max(
-                doc.body.scrollHeight,
-                doc.documentElement.scrollHeight
+            const style = getComputedStyle(doc.body);
+            const marginTop = parseFloat(style.marginTop) || 0;
+            const marginBottom = parseFloat(style.marginBottom) || 0;
+
+            const height = Math.ceil(
+                doc.body.getBoundingClientRect().height +
+                marginTop + marginBottom + 4
             );
 
             if (Math.abs(frame.offsetHeight - height) > 2) {
@@ -21,20 +32,20 @@ document.querySelectorAll(".auto-frame").forEach(frame => {
             }
         }
 
-        // resize when the content changes
         const observer = new ResizeObserver(resizeFrame);
         observer.observe(doc.body);
-        observer.observe(doc.documentElement);
 
-        // resize after the page loads
+        // track expanding controls and chart changes
+        doc.querySelectorAll(
+            ".container, .line-container, .heat-container, #type-controls, #chart, .layout"
+        ).forEach(element => observer.observe(element));
+
         resizeFrame();
-
-        // resize when images finish loading
-        doc.querySelectorAll("img").forEach(img => {
-            img.addEventListener("load", resizeFrame);
-        });
+        window.addEventListener("resize", resizeFrame);
     });
+
 });
+
 
 
 // ---------- 2. Chapter 1 scroll story ----------

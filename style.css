@@ -316,6 +316,16 @@ body.scrolled .topnav {
     align-items: flex-start;
 }
 
+
+.scrolly-graphic {
+    order: 1;
+}
+
+.scrolly-steps {
+    order: 2;
+}
+
+
 .scrolly-steps {
     flex: 0 0 32%;
     padding: 10vh 0 30vh;
@@ -378,23 +388,27 @@ body.scrolled .topnav {
     top: max(64px, calc(50vh - 330px));
 }
 
+
 .scatterplot-frame {
     display: block;
     width: 100%;
-    height: min(660px, 88vh);
+    height: 650px;
     border: none;
     background: transparent;
+    overflow: hidden;
 }
+
 
 /* ---------- Other charts ---------- */
 .auto-frame {
     display: block;
     width: 100%;
     max-width: 1500px;
-    min-height: 300px;
+    height: 650px;
     margin: 0 auto;
     border: none;
     background: transparent;
+    overflow: hidden;
 }
 
 /* ---------- What We Found ---------- */
@@ -522,9 +536,6 @@ body.scrolled .topnav {
         z-index: 1;
     }
 
-    .scatterplot-frame {
-        height: 55vh;
-    }
 
     .scrolly-steps {
         position: relative;
