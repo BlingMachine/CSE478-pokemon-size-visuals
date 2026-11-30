@@ -8,87 +8,164 @@
 </head>
 <body>
 
-    <header>
+    <header class="hero">
         <h1>The True Size of a Pokémon</h1>
-        <p>Exploring Pokémon height, weight, and real-world comparisons.</p>
+        <p class="hero-sub">
+            If Pokémon were real, how big would they be? We looked at the listed height and weight of
+            998 Pokémon to find out how they compare to you, to each other, and to the real world.
+            Some of the numbers turn out to be impossible.
+        </p>
+        <p class="byline">By Nicholas Bissell, Maximus Cristian, Bryce Harger, and Swastik Sahoo, for CSE 478 at Arizona State University</p>
+        <p class="scroll-hint">Scroll to begin ↓</p>
     </header>
 
-    <!-- scatterplot and storytelling -->
-    <section>
+    <!-- Chapter 1: scatterplot + scroll story -->
+    <section class="chapter" id="chapter-1">
+        <p class="chapter-label">Chapter 1</p>
         <h2>How Big Are Pokémon, Really?</h2>
-        <p>Explore the relationship between Pokémon height and weight.</p>
+        <p class="chapter-intro">Start with every Pokémon at once. Scroll through the notes on the left and the chart will point out the ones worth a closer look.</p>
 
-        <div class="story-layout">
+        <div class="scrolly">
+            <div class="scrolly-steps">
 
-            <iframe
-                class="scatterplot-frame"
-                src="scatterplot/scatterplot.html">
-            </iframe>
+                <div class="step" data-step="intro">
+                    <div class="step-card">
+                        <h3>Every dot is a Pokémon</h3>
+                        <p>Each of the 998 Pokémon in our dataset is one dot, placed by its weight (left to right)
+                        and its height (bottom to top). Both axes use a log scale, so each labeled tick is ten times
+                        the one before it. That's the only way to fit a 0.1 kg ghost and a 1,000 kg giant on one chart.</p>
+                    </div>
+                </div>
 
-            <div class="story-text">
-                <h3>Discovering Pokémon Sizes</h3>
+                <div class="step" data-step="smaller">
+                    <div class="step-card">
+                        <h3>Most of them are smaller than you</h3>
+                        <p>The dashed line is an adult human at 1.7 m. <strong>81% of Pokémon fall below it</strong>,
+                        and almost half are under 1 m. Pikachu, the most famous one, is 0.4 m tall and weighs 6 kg.</p>
+                    </div>
+                </div>
 
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                Sed do eiusmod tempor incididunt ut labore et dolore magna
-                aliqua.</p>
+                <div class="step" data-step="air">
+                    <div class="step-card">
+                        <h3>Some are lighter than air</h3>
+                        <p>Haunter is 1.6 m tall but weighs 0.1 kg. Even the giants are oddly light: Onix is 8.8 m and
+                        210 kg, and Wailord is 14.5 m and 398 kg. If we treat weight ÷ height³ as a rough density,
+                        all of these come out <strong>lighter than air</strong> (about 1.2 kg/m³). Haunter would be
+                        roughly 50 times lighter.</p>
+                    </div>
+                </div>
 
-                <h3>Surprising Pokémon</h3>
+                <div class="step" data-step="lead">
+                    <div class="step-card">
+                        <h3>And one is heavier than lead</h3>
+                        <p>Cosmoem is just 0.1 m tall, but its listed weight is 999.9 kg. By the same rough math, that's
+                        about 1,000,000 kg/m³, <strong>nearly 90 times denser than lead</strong>.</p>
+                    </div>
+                </div>
 
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                Ut enim ad minim veniam, quis nostrud exercitation ullamco
-                laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <div class="step" data-step="same">
+                    <div class="step-card">
+                        <h3>Same weight, very different size</h3>
+                        <p>Mudsdale and Eternatus weigh almost the same, 920 kg and 950 kg. But Eternatus is 20 m tall,
+                        <strong>eight times taller</strong> than Mudsdale's 2.5 m. On this chart they sit at the same
+                        spot left to right, far apart top to bottom.</p>
+                    </div>
+                </div>
 
-                <h3>Unexpected Outliers</h3>
+                <div class="step" data-step="explore">
+                    <div class="step-card">
+                        <h3>Your turn</h3>
+                        <p>Hover over any dot to see its name and size. Turn on <strong>Highlight by Type</strong>
+                        to color the dots by type. Next, we group Pokémon by type to see which ones are the biggest.</p>
+                    </div>
+                </div>
 
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                Duis aute irure dolor in reprehenderit in voluptate velit
-                esse cillum dolore eu fugiat nulla pariatur.</p>
-
-                <h3>Explore the Data</h3>
-
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                Excepteur sint occaecat cupidatat non proident, sunt in
-                culpa qui officia deserunt mollit anim id est laborum.</p>
             </div>
 
+            <div class="scrolly-graphic">
+                <iframe class="scatterplot-frame"
+                        title="Scatterplot of Pokémon height versus weight"
+                        src="scatterplot/scatterplot.html"></iframe>
+            </div>
         </div>
     </section>
 
-    <!-- bar chart -->
-    <section>
+    <!-- Chapter 2: bar chart -->
+    <section class="chapter" id="chapter-2">
+        <p class="chapter-label">Chapter 2</p>
         <h2>Which Pokémon Types Are the Largest?</h2>
-        <p>Compare the physical sizes of different Pokémon types.</p>
+        <p class="chapter-intro">Grouping by primary type shows a clear order. Dragon types are the tallest
+        (median 1.55 m) and Fairy types the smallest (0.6 m). Switch the chart to weight and Steel takes
+        the top spot, with a median of 81 kg.</p>
 
         <iframe class="auto-frame"
+                title="Bar chart of median Pokémon size by primary type"
                 src="barchart/barchart.html"></iframe>
     </section>
 
-    <!-- line chart -->
-    <section>
-        <h2>Are Pokémon Getting Bigger?</h2>
-        <p>Explore how Pokémon sizes have changed across generations.</p>
+    <!-- Chapter 3: line chart -->
+    <section class="chapter" id="chapter-3">
+        <p class="chapter-label">Chapter 3</p>
+        <h2>Has the Franchise Been Scaling Up?</h2>
+        <p class="chapter-intro">Every generation of games since 1996 has added new Pokémon. If the franchise
+        were scaling up, the newer ones would be bigger. Add a few types to the chart to check.</p>
 
         <iframe class="auto-frame"
+                title="Line chart of median Pokémon size by generation"
                 src="linechart/linechart.html"></iframe>
     </section>
 
-    <!-- heatmap -->
-    <section>
+    <!-- Chapter 4: heatmap -->
+    <section class="chapter" id="chapter-4">
+        <p class="chapter-label">Chapter 4</p>
         <h2>Type or Generation?</h2>
-        <p>See whether each type's size changed across generations, and which of the two matters more.</p>
+        <p class="chapter-intro">The last two charts looked at type and generation one at a time. The heatmap
+        crosses them, so you can see whether a type's size changed over the years, and which of the two
+        matters more.</p>
 
         <iframe class="auto-frame"
+                title="Heatmap of median Pokémon size by type and generation"
                 src="heatmap/heatmap.html"></iframe>
     </section>
 
-    <!-- comparison -->
-    <section>
-        <h2>Pokémon vs. The Real World</h2>
-        <p>See how your favorite Pokémon compare to real animals and objects.</p>
+    <!-- Chapter 5: comparison -->
+    <section class="chapter" id="chapter-5">
+        <p class="chapter-label">Chapter 5</p>
+        <h2>Pokémon vs. the Real World</h2>
+        <p class="chapter-intro">Numbers only go so far. Pick any Pokémon and stand it next to a real animal,
+        person, or object, both drawn to the same scale.</p>
 
         <iframe class="auto-frame"
+                title="True-scale comparison of a Pokémon and a real-world object"
                 src="comparison/comparison.html"></iframe>
     </section>
+
+    <!-- Conclusion -->
+    <section class="chapter conclusion">
+        <h2>What We Found</h2>
+        <ul class="findings">
+            <li><strong>Pokémon are small.</strong> 81% are shorter than an adult human, and the median
+            Pokémon has stayed about 1 m tall in every generation.</li>
+            <li><strong>Many of them break physics.</strong> Taken at face value, Haunter, Onix, and
+            Wailord would float, and Cosmoem would be nearly 90 times denser than lead.</li>
+            <li><strong>Type matters, generation doesn't.</strong> Steel and Ground are the heavyweights,
+            Fairy the lightest, and newer generations are not bigger than older ones.</li>
+        </ul>
+    </section>
+
+    <footer class="credits">
+        <h3>Data and credits</h3>
+        <p><strong>Pokémon data:</strong>
+            <a href="https://www.kaggle.com/datasets/thiagoamancio/full-pokemons-and-moves-datasets/data" target="_blank" rel="noopener">Full Pokémons and Moves Datasets</a>
+            (Kaggle). Height and weight are converted from decimeters and hectograms to meters and kilograms.
+            Generation is derived from Pokédex number, and the data ends at #998.</p>
+        <p><strong>Real-world heights:</strong> compiled by the team, listed in <code>comparison/real_world.csv</code>.</p>
+        <p><strong>Rough density:</strong> weight ÷ height³. It treats every Pokémon as a cube, so it is a
+            comparison, not a real measurement.</p>
+        <p><strong>Pokémon names and artwork:</strong> © Nintendo, Creatures Inc., and GAME FREAK inc.,
+            used here for a non-commercial class project.</p>
+        <p>Built with <a href="https://d3js.org" target="_blank" rel="noopener">D3.js</a> v7 for CSE 478 at Arizona State University.</p>
+    </footer>
 
     <script src="main.js"></script>
 </body>

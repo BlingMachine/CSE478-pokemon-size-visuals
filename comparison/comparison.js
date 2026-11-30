@@ -118,7 +118,9 @@ d3.csv("../scatterplot/metadata_pokemon.csv").then(data => {
 
 
 
-async function loadTrimmedImage(src, container, height) {
+// load an image and crop away its transparent edges, so the visible
+// artwork (not the empty padding) is what gets scaled to true height
+async function loadTrimmedImage(src) {
 
     const img = new Image();
     img.src = src;
@@ -157,7 +159,7 @@ async function loadTrimmedImage(src, container, height) {
     }
 
     // skip images with no visible pixels
-    if (maxX < minX || maxY < minY) return;
+    if (maxX < minX || maxY < minY) return null;
 
     const cropWidth = maxX - minX + 1;
     const cropHeight = maxY - minY + 1;
@@ -173,30 +175,53 @@ async function loadTrimmedImage(src, container, height) {
         0, 0, cropWidth, cropHeight
     );
 
-    // set the visible image to the correct height
-    cropped.style.height = height + "px";
-    cropped.style.width = "auto";
-    cropped.style.maxWidth = "100%";
-
-    // avoid showing an old image after selection changes
-    if (container.node().isConnected) {
-        container.node().appendChild(cropped);
-    }
+    return cropped;
 }
 
 
 
+// each new selection gets a number, so a slow image from an older
+// selection never gets drawn over a newer one
+let renderCount = 0;
 
-function displayComparison(pokemon, object) {
+async function displayComparison(pokemon, object) {
+
+    const render = ++renderCount;
+
+    const pokemonUrl = `images/${pokemon.id}.png`;
+    const objectUrl = `real_world_images/${object.image}`;
+
+    const [pokemonImg, objectImg] = await Promise.all([
+        loadTrimmedImage(pokemonUrl).catch(error => {
+            console.error("Could not load Pokémon image:", error);
+            return null;
+        }),
+        loadTrimmedImage(objectUrl).catch(error => {
+            console.error("Could not load real-world image:", error);
+            return null;
+        })
+    ]);
+
+    if (render !== renderCount) return;
 
     const maxHeight = 450;
+    const itemWidth = 340;
 
     // find the taller object and add 10% headroom
     const tallest = Math.max(pokemon.height, object.height);
-    const axisMax = tallest * 1.1;
+    let scale = maxHeight / (tallest * 1.1);
 
-    // scale both images and the axis together
-    const scale = maxHeight / axisMax;
+    // wide artwork (like Wailord) can't fit its column at this scale,
+    // so shrink the whole scene, axis included, until both images fit.
+    // that keeps both drawn at their true height.
+    [[pokemonImg, pokemon.height], [objectImg, object.height]].forEach(([img, h]) => {
+        if (!img) return;
+        const drawnWidth = h * scale * (img.width / img.height);
+        if (drawnWidth > itemWidth) scale *= itemWidth / drawnWidth;
+    });
+
+    // the axis covers the full drawing area at the final scale
+    const axisMax = maxHeight / scale;
 
     comparison.selectAll("*").remove();
 
@@ -241,15 +266,7 @@ function displayComparison(pokemon, object) {
         .attr("class", "figure");
 
 
-    const imageUrl = `images/${pokemon.id}.png`;
-
-    loadTrimmedImage(
-        imageUrl,
-        pokemonFigure,
-        pokemon.height * scale
-    ).catch(error => {
-        console.error("Could not load Pokémon image:", error);
-    });
+    placeImage(pokemonImg, pokemonFigure, pokemon.height * scale);
 
 
     pokemonDiv.append("p")
@@ -266,18 +283,20 @@ function displayComparison(pokemon, object) {
         .attr("class", "figure");
 
 
-    const imageUrlObject = `real_world_images/${object.image}`;
-
-    loadTrimmedImage(
-        imageUrlObject,
-        objectFigure,
-        object.height * scale
-    ).catch(error => {
-        console.error("Could not load real-world image:", error);
-    });
+    placeImage(objectImg, objectFigure, object.height * scale);
 
 
     objectDiv.append("p")
         .text(`${object.name}: ${object.height} m`);
 
+}
+
+
+// draw a trimmed image at an exact pixel height, keeping its shape
+function placeImage(img, container, height) {
+    if (!img) return;
+    img.style.height = height + "px";
+    img.style.width = (height * img.width / img.height) + "px";
+    img.style.maxWidth = "none"; // the scale above already makes it fit
+    container.node().appendChild(img);
 }
