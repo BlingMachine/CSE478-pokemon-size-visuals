@@ -1,0 +1,235 @@
+/*
+  Shared theme for every chart page (scatterplot, bar chart, line chart, heatmap, comparison).
+
+  main.js adds this file to each chart when the main page loads, so the chart files
+  themselves don't change. Open a chart on its own (e.g. barchart/barchart.html) and
+  it keeps its original look.
+
+  Palette: near-black ink, warm beige paper, one burnt-orange accent.
+  The 18 Pokémon type colors are NOT changed: they identify types across all charts.
+*/
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Inter:wght@400..700&display=swap");
+
+:root {
+  --bg: transparent;            /* the page behind each chart shows through */
+  --card: #fffbf5;
+  --text: #16130f;
+  --muted: #74685b;
+  --border: #e7dccb;
+  --accent: #b84c16;            /* burnt orange, dark enough for small text */
+
+  --ink-2: #3a332c;
+  --tint: #f8f0e4;              /* light beige panels inside a card */
+  --soft: #f7dcc6;              /* light orange, hover and highlight */
+  --control-border: #dacbb5;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: transparent;
+  color: var(--text);
+}
+
+/* ---------- Chart cards ---------- */
+.container,
+.line-container,
+.heat-container {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(22, 19, 15, 0.04), 0 14px 36px -16px rgba(22, 19, 15, 0.22);
+}
+
+h1,
+.line-header h1,
+.heat-header h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.subtitle,
+.line-subtitle,
+.heat-subtitle,
+.line-note,
+.heat-note {
+  color: var(--muted);
+}
+
+/* ---------- Controls ---------- */
+select,
+input[type="text"] {
+  font-family: inherit;
+  background: #ffffff;
+  color: var(--text);
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+select:hover,
+input[type="text"]:hover {
+  border-color: #c4ad8f;
+}
+
+select:focus,
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200, 85, 27, 0.18);
+}
+
+.line-btn,
+.bulk-btn {
+  font-family: inherit;
+  background: var(--card);
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  color: var(--text);
+}
+
+.line-btn:hover,
+.bulk-btn:hover {
+  background: var(--soft);
+  border-color: #e2b48f;
+}
+
+.line-types,
+#type-controls {
+  background: var(--tint);
+  border-color: var(--border);
+  border-radius: 14px;
+}
+
+.line-type-btn,
+.type-toggle-card {
+  font-family: inherit;
+  background: #ffffff;
+  border-color: var(--border);
+  border-radius: 999px;
+}
+
+.type-toggle-card.active {
+  border-color: #c4ad8f;
+}
+
+/* "Highlight by Type" switch */
+.slider {
+  background-color: #d9cab4;
+}
+
+input:checked + .slider {
+  background-color: var(--accent);
+}
+
+/* ---------- Inside the SVG charts ---------- */
+svg text {
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.axis-label,
+.line-axis-label,
+.heat-legend-title,
+.bar-value-label {
+  fill: var(--ink-2);
+}
+
+.line-grid text,
+.heat-legend-text,
+.heat-col-label,
+.heat-row-label {
+  fill: #5e554b;
+}
+
+.grid line,
+.line-grid line {
+  stroke: #ebe1d2;
+}
+
+.domain,
+.line-axis line {
+  stroke: #b8a68e;
+}
+
+/* Scroll-story labels on the scatterplot: halo matches the card so labels stay readable */
+.annotation-label {
+  stroke: var(--card);
+}
+
+.annotation-sub {
+  fill: var(--muted);
+}
+
+/* ---------- Tooltips ---------- */
+.tooltip {
+  background: rgba(22, 19, 15, 0.95);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px -10px rgba(22, 19, 15, 0.5);
+}
+
+.line-tooltip,
+.heat-tooltip {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px -10px rgba(22, 19, 15, 0.35);
+}
+
+/* ---------- Heatmap table ---------- */
+.heat-table-wrap summary {
+  color: var(--accent);
+}
+
+/* ---------- Comparison (chapter 5) ---------- */
+/* The comparison page has no card of its own, so its body becomes the card here.
+   Only colors, borders and spacing change; the scene's widths stay as they were. */
+/* Without this, the browser paints the body's card color across the whole frame */
+html:has(> body > .layout) {
+  background: #f4ede2;
+}
+
+body:has(> .layout) {
+  max-width: 1380px;
+  margin: 24px auto;
+  padding: 28px 24px 36px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(22, 19, 15, 0.04), 0 14px 36px -16px rgba(22, 19, 15, 0.22);
+}
+
+body:has(> .layout) > h1 {
+  margin-top: 0;
+}
+
+body > h1 + p {
+  color: var(--muted);
+}
+
+#pokemonSelect option:checked {
+  background: var(--soft);
+  color: var(--text);
+}
+
+.controls label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#pokemonSelect,
+#objectSelect {
+  background: #ffffff;
+}
+
+#comparison {
+  border-bottom-color: var(--text);
+}
+
+.item p {
+  font-weight: 600;
+  color: var(--ink-2);
+}

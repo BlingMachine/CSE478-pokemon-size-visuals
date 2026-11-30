@@ -1,94 +1,316 @@
-/* Same colors and font as the chart pages, so the whole story looks like one piece */
+/*
+  The True Size of a Pokémon: page styles.
+  Palette: near-black ink, warm beige paper, one burnt-orange accent.
+  The charts get the same palette from theme.css (main.js adds it to each chart).
+*/
 :root {
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --accent: #2563eb;
+    --ink: #16130f;
+    --ink-2: #3a332c;
+    --ink-dark-2: #221d18;     /* slightly lighter black, for cards on dark sections */
+    --paper: #f4ede2;          /* page background */
+    --card: #fffbf5;
+    --muted: #74685b;
+    --line: #e4d8c6;
+    --accent: #b84c16;         /* burnt orange for text on light backgrounds */
+    --accent-bright: #e8742f;  /* brighter orange for text on dark backgrounds */
+    --soft: #f7dcc6;           /* light orange highlight */
+    --on-dark: #f4ede2;
+    --on-dark-muted: #b9ad9c;
+
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 64px;  /* so menu jumps don't hide headings under the top bar */
+}
+
 body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--sans);
     margin: 0;
-    background-color: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
+    background-color: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
 }
 
 a {
     color: var(--accent);
+    text-underline-offset: 3px;
 }
 
-/* ---------- Title ---------- */
+::selection {
+    background: var(--soft);
+}
+
+/* ---------- Reading progress bar ---------- */
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 30;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--accent-bright);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+}
+
+/* ---------- Chapter menu (slides in after the title section) ---------- */
+.topnav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 54px;
+    padding: 0 28px;
+    background: rgba(22, 19, 15, 0.92);
+    backdrop-filter: blur(8px);
+    color: var(--on-dark);
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+}
+
+body.scrolled .topnav {
+    transform: translateY(0);
+}
+
+.topnav-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--on-dark);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.topnav-links {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.topnav-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--on-dark-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s, background 0.2s;
+}
+
+.topnav-links a:hover {
+    color: var(--on-dark);
+}
+
+.topnav-links .num {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid rgba(244, 237, 226, 0.3);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.topnav-links a.active {
+    color: var(--ink);
+    background: var(--accent-bright);
+}
+
+.topnav-links a.active .num {
+    border-color: rgba(22, 19, 15, 0.4);
+}
+
+/* ---------- Title section ---------- */
 .hero {
-    text-align: center;
-    padding: 110px 20px 90px;
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
+    position: relative;
+    padding: 120px 24px 210px;   /* extra room at the bottom for the lineup card to overlap */
+    background:
+        radial-gradient(1100px 520px at 85% -10%, rgba(232, 116, 47, 0.22), transparent 60%),
+        radial-gradient(800px 420px at -5% 110%, rgba(232, 116, 47, 0.10), transparent 60%),
+        var(--ink);
+    color: var(--on-dark);
+    overflow: hidden;
+}
+
+.hero-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.eyebrow {
+    margin: 0 0 18px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-bright);
 }
 
 .hero h1 {
     margin: 0;
-    font-size: clamp(2.2rem, 5vw, 3.4rem);
-    line-height: 1.1;
+    max-width: 900px;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.8rem, 7vw, 5.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+}
+
+.hero h1 em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent-bright);
 }
 
 .hero-sub {
-    max-width: 680px;
-    margin: 20px auto 0;
+    max-width: 640px;
+    margin: 26px 0 0;
     font-size: 1.15rem;
-    color: #334155;
+    line-height: 1.65;
+    color: #d3c8b8;
+}
+
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 56px;
+    margin-top: 48px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(244, 237, 226, 0.18);
+    min-width: 150px;
+}
+
+.stat-num {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--accent-bright);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--on-dark-muted);
 }
 
 .byline {
-    margin: 22px 0 0;
-    font-size: 0.92rem;
+    margin: 44px 0 0;
+    font-size: 0.85rem;
+    color: #968a7a;
+}
+
+/* ---------- True-scale lineup (overlaps the bottom of the title section) ---------- */
+.lineup {
+    position: relative;
+    max-width: 1180px;
+    margin: -150px auto 0;
+    padding: 30px 34px 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 30px 60px -30px rgba(22, 19, 15, 0.45);
+    text-align: center;
+}
+
+.lineup img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.lineup figcaption {
+    margin-top: 14px;
+    font-size: 0.88rem;
     color: var(--muted);
 }
 
 .scroll-hint {
-    margin: 40px 0 0;
-    font-size: 0.9rem;
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 0.88rem;
     font-weight: 600;
-    color: var(--accent);
+    text-decoration: none;
 }
 
 /* ---------- Chapters ---------- */
 .chapter {
-    padding: 70px 20px;
+    padding: 104px 20px 88px;
     text-align: center;
-    border-bottom: 1px solid var(--border);
 }
 
 .chapter-label {
-    margin: 0 0 6px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.chapter-label::before,
+.chapter-label::after {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.5;
 }
 
 .chapter h2 {
-    margin: 0;
-    font-size: 1.9rem;
-    line-height: 1.2;
+    max-width: 820px;
+    margin: 0 auto;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
 }
 
 .chapter-intro {
-    max-width: 720px;
-    margin: 14px auto 30px;
-    font-size: 1.05rem;
-    color: #334155;
+    max-width: 700px;
+    margin: 18px auto 36px;
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: var(--ink-2);
 }
 
 /* ---------- Chapter 1 scroll story ---------- */
 .scrolly {
     display: flex;
-    gap: 32px;
+    gap: 36px;
     max-width: 1400px;
     margin: 0 auto;
     align-items: flex-start;
@@ -113,41 +335,53 @@ a {
     width: 100%;
     text-align: left;
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 22px 24px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: 0 1px 2px rgba(22, 19, 15, 0.04);
     opacity: 0.4;
-    transition: opacity 0.3s, border-color 0.3s;
+    transition: opacity 0.35s, border-color 0.35s, box-shadow 0.35s, transform 0.35s;
 }
 
 .step.active .step-card {
     opacity: 1;
-    border-color: #94a3b8;
+    border-left-color: var(--accent-bright);
+    box-shadow: 0 18px 40px -22px rgba(22, 19, 15, 0.4);
+    transform: translateX(4px);
 }
 
 .step-card h3 {
-    margin: 0 0 8px;
-    font-size: 1.15rem;
+    margin: 0 0 10px;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.35rem;
+    line-height: 1.25;
 }
 
 .step-card p {
     margin: 0;
-    line-height: 1.65;
-    color: #334155;
+    line-height: 1.7;
+    color: var(--ink-2);
+}
+
+/* Key numbers get a light-orange highlighter stroke */
+.step-card strong {
+    color: var(--ink);
+    background: linear-gradient(transparent 58%, var(--soft) 58%);
 }
 
 .scrolly-graphic {
     flex: 1;
     min-width: 0;
     position: sticky;
-    top: max(12px, calc(50vh - 330px));
+    top: max(64px, calc(50vh - 330px));
 }
 
 .scatterplot-frame {
     display: block;
     width: 100%;
-    height: min(660px, 92vh);
+    height: min(660px, 88vh);
     border: none;
     background: transparent;
 }
@@ -163,52 +397,120 @@ a {
     background: transparent;
 }
 
-/* ---------- Conclusion and credits ---------- */
+/* ---------- What We Found ---------- */
 .conclusion {
-    background: var(--card);
+    background: var(--ink);
+    color: var(--on-dark);
 }
 
 .findings {
-    max-width: 720px;
-    margin: 24px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 1080px;
+    margin: 40px auto 0;
     padding: 0;
     list-style: none;
     text-align: left;
+    counter-reset: finding;
 }
 
 .findings li {
-    margin-bottom: 14px;
-    padding: 16px 20px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--bg);
-    line-height: 1.6;
+    position: relative;
+    padding: 26px 26px 24px;
+    border: 1px solid rgba(244, 237, 226, 0.12);
+    border-radius: 18px;
+    background: var(--ink-dark-2);
+    line-height: 1.65;
+    color: var(--on-dark-muted);
+    counter-increment: finding;
 }
 
+.findings li::before {
+    content: "0" counter(finding);
+    display: block;
+    margin-bottom: 14px;
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent-bright);
+}
+
+.findings li strong {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--on-dark);
+}
+
+/* ---------- Data and credits ---------- */
 .credits {
-    max-width: 820px;
-    margin: 0 auto;
-    padding: 50px 20px 70px;
-    font-size: 0.88rem;
-    color: var(--muted);
+    /* full-width dark band, text kept to a readable 820px column */
+    padding: 56px max(24px, calc((100% - 820px) / 2)) 72px;
+    background: #0e0c09;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #968a7a;
 }
 
 .credits h3 {
-    margin: 0 0 12px;
-    font-size: 1rem;
-    color: var(--text);
+    margin: 0 0 14px;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--on-dark);
 }
 
 .credits p {
     margin: 0 0 8px;
 }
 
+.credits strong {
+    color: #cfc4b4;
+}
+
+.credits a {
+    color: var(--accent-bright);
+}
+
 .credits code {
-    font-size: 0.85em;
+    font-size: 0.9em;
+    color: #cfc4b4;
 }
 
 /* ---------- Smaller screens ---------- */
+@media (max-width: 1100px) {
+    .topnav-links a {
+        padding: 6px 8px;
+    }
+
+    .topnav-links a:has(.num):not(.active) {
+        font-size: 0;           /* hide the word, keep the number */
+        gap: 0;
+    }
+
+    .topnav-links a:has(.num):not(.active) .num {
+        font-size: 0.72rem;
+    }
+}
+
 @media (max-width: 900px) {
+    .topnav-title {
+        display: none;
+    }
+
+    .hero {
+        padding: 90px 22px 170px;
+    }
+
+    .lineup {
+        margin: -120px 14px 0;
+        padding: 18px 16px 16px;
+    }
+
     .scrolly {
         flex-direction: column;
     }
@@ -216,7 +518,7 @@ a {
     .scrolly-graphic {
         order: -1;
         width: 100%;
-        top: 0;
+        top: 54px;
         z-index: 1;
     }
 
@@ -233,5 +535,18 @@ a {
 
     .step-card {
         opacity: 0.95;
+    }
+}
+
+/* People who ask their computer for less motion get no slides or smooth scrolling */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
     }
 }
